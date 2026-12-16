@@ -1,6 +1,6 @@
-# Battery charge limit at 80% (first version, not yet booted)
+# Configurable battery charge limit (first version, not yet booted)
 
-Goal: the Zenbook A16 stops charging at 80% on every boot, without a
+Goal: the Zenbook A16 stops charging at a chosen limit (such as 80%) on every boot, without a
 userspace service, and ideally also while the laptop is powered off.
 
 Apply `series` on top of the [stable queue](../stable/README.md)
@@ -53,8 +53,9 @@ DP alt-mode down with it.
 
 - Adds the `qcom_battmgr.charge_end_threshold` module parameter (55 to 100,
   0 = no limit). Its build-time default is
-  `CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD`, 80 in
-  [config.fragment](config.fragment).
+  `CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD`, 0 (no limit) in
+  [config.fragment](config.fragment), so a kernel built with it charges
+  normally until a limit is set.
 - Sends that end threshold to the firmware every time the battery manager
   service comes up: at boot and after a SOCCP restart. Charging resumes 5%
   below it (75% for an 80% limit).
@@ -93,7 +94,7 @@ across a reboot.
 `scripts/battery/glymur-charge-limit-check.sh` reads the current state and
 writes nothing. Use it for each step:
 
-1. Boot the kernel with the patch, at below 75% charge, on USB-C power.
+1. Boot the kernel with the patch and `qcom_battmgr.charge_end_threshold=80`, at below 75% charge, on USB-C power.
    Expect the dmesg line, `charge_control_end_threshold = 80`, and charging.
 2. Leave it on until it passes 80%. Expect `status` to go to
    `Not charging` at about 80%.
