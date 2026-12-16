@@ -1,0 +1,157 @@
+From 50a844bd812b50bb87644e56721f3deb80cf48f9 Mon Sep 17 00:00:00 2001
+From: Claude (for the A16 project) <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 12:03:16 +0000
+Subject: [PATCH] power: supply: qcom_battmgr: apply a default charge limit
+ when the service comes up
+
+The battery manager firmware enforces charge_control_end_threshold, but
+on ASUS Snapdragon laptops the setting does not survive a reboot: the
+x1e80100 Vivobook S15 reads 0 after every reboot, Linux to Linux too.
+A limit set once from userspace is therefore lost at the next boot.
+
+Add CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD and the matching
+charge_end_threshold module parameter. When it is non-zero, the driver
+sends that end threshold (resume 5% below it) every time the battery
+manager service comes up, so the limit is back in place at boot and
+after a firmware restart, before userspace runs.
+
+A threshold written through sysfs takes over from the default and is
+the one re-sent after a firmware restart until the next reboot.
+
+LOCAL: Zenbook A16 (glymur). Whether the limit also holds while the
+machine is powered off depends on firmware and still needs testing.
+---
+ drivers/power/supply/Kconfig        | 17 ++++++++++
+ drivers/power/supply/qcom_battmgr.c | 49 +++++++++++++++++++++++++++--
+ 2 files changed, 63 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index b89ef40..2f9c53a 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -217,6 +217,23 @@ config BATTERY_QCOM_BATTMGR
+ 	  which is used on modern Qualcomm platforms to provide battery and
+ 	  power supply information.
+ 
++config BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD
++	int "Default battery charge end threshold (percent)"
++	depends on BATTERY_QCOM_BATTMGR
++	range 0 100
++	default 0
++	help
++	  Battery state of charge, in percent, at which the battery manager
++	  firmware stops charging. The driver sends it each time the
++	  firmware service comes up, so the limit is back in place after
++	  every boot and firmware restart. Charging resumes 5% below it.
++	  Values from 1 to 54 are raised to 55, the firmware minimum.
++
++	  Set it to 0 to leave the firmware setting alone. The
++	  qcom_battmgr.charge_end_threshold module parameter overrides it
++	  at boot, and a write to charge_control_end_threshold in sysfs
++	  overrides it until the next reboot.
++
+ config BATTERY_OLPC
+ 	tristate "One Laptop Per Child battery"
+ 	depends on OLPC_EC
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 7f4e270..81c9be8 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -118,6 +118,11 @@ enum qcom_battmgr_variant {
+ #define CHARGE_CTRL_END_THR_MAX		100
+ #define CHARGE_CTRL_DELTA_SOC		5
+ 
++static unsigned int charge_end_threshold = CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD;
++module_param(charge_end_threshold, uint, 0444);
++MODULE_PARM_DESC(charge_end_threshold,
++		 "Battery charge end threshold in percent, sent to the battery manager firmware each time its service comes up (0 = leave the firmware setting alone)");
++
+ struct qcom_battmgr_enable_request {
+ 	struct pmic_glink_hdr hdr;
+ 	__le32 battery_id;
+@@ -341,6 +346,7 @@ struct qcom_battmgr {
+ 	struct completion ack;
+ 
+ 	bool service_up;
++	bool charge_ctrl_user;
+ 
+ 	struct qcom_battmgr_info info;
+ 	struct qcom_battmgr_status status;
+@@ -796,20 +802,27 @@ static int qcom_battmgr_bat_set_property(struct power_supply *psy,
+ 					 const union power_supply_propval *pval)
+ {
+ 	struct qcom_battmgr *battmgr = power_supply_get_drvdata(psy);
++	int ret;
+ 
+ 	if (!battmgr->service_up)
+ 		return -EAGAIN;
+ 
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
+-		return qcom_battmgr_set_charge_start_threshold(battmgr, pval->intval);
++		ret = qcom_battmgr_set_charge_start_threshold(battmgr, pval->intval);
++		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
+-		return qcom_battmgr_set_charge_end_threshold(battmgr, pval->intval);
++		ret = qcom_battmgr_set_charge_end_threshold(battmgr, pval->intval);
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+ 
+-	return 0;
++	/* From now on, re-apply what userspace chose instead of the default. */
++	if (!ret)
++		battmgr->charge_ctrl_user = true;
++
++	return ret;
+ }
+ 
+ static const enum power_supply_property sc8280xp_bat_props[] = {
+@@ -2008,6 +2021,34 @@ static void qcom_battmgr_callback(const void *data, size_t len, void *priv)
+ 
+ static char *qcom_battmgr_battery[] = { "battery" };
+ 
++/*
++ * The battery manager firmware enforces the charge limit, but it does not
++ * keep it across every boot path (ASUS firmware has been seen to reset it).
++ * Send the limit each time the service comes up: at boot and after a
++ * firmware restart. A value chosen through sysfs wins over the default.
++ */
++static void qcom_battmgr_apply_charge_ctrl(struct qcom_battmgr *battmgr)
++{
++	unsigned int end_soc;
++	int ret;
++
++	if (battmgr->charge_ctrl_user)
++		end_soc = battmgr->info.charge_ctrl_end;
++	else
++		end_soc = charge_end_threshold;
++
++	if (!end_soc)
++		return;
++
++	ret = qcom_battmgr_set_charge_end_threshold(battmgr, end_soc);
++	if (ret)
++		dev_err(battmgr->dev, "failed to set charge end threshold to %u%%: %d\n",
++			end_soc, ret);
++	else
++		dev_info(battmgr->dev, "charge limit set: stop at %u%%, resume below %u%%\n",
++			 battmgr->info.charge_ctrl_end, battmgr->info.charge_ctrl_start);
++}
++
+ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ {
+ 	struct qcom_battmgr *battmgr = container_of(work, struct qcom_battmgr, enable_work);
+@@ -2026,6 +2067,8 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 	if (ret)
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
+ 
++	qcom_battmgr_apply_charge_ctrl(battmgr);
++
+ 	if (battmgr->variant == QCOM_BATTMGR_X1E80100) {
+ 		mutex_lock(&battmgr->lock);
+ 		ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_GET,
+-- 
+2.43.0
+
