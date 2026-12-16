@@ -51,14 +51,30 @@ DP alt-mode down with it.
 
 ## What the patch does
 
-- Adds `CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD` (0 = off) and the
-  `qcom_battmgr.charge_end_threshold=` module parameter.
-- When it is non-zero, sends that end threshold to the firmware every time
-  the battery manager service comes up: at boot and after a SOCCP restart.
-  Charging resumes 5% below it (75% for an 80% limit).
-- A value written through sysfs wins and is the one re-sent after a
-  firmware restart, until the next reboot.
+- Adds the `qcom_battmgr.charge_end_threshold` module parameter (55 to 100,
+  0 = no limit). Its build-time default is
+  `CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD`, 80 in
+  [config.fragment](config.fragment).
+- Sends that end threshold to the firmware every time the battery manager
+  service comes up: at boot and after a SOCCP restart. Charging resumes 5%
+  below it (75% for an 80% limit).
 - Logs `charge limit set: stop at 80%, resume below 75%`.
+
+## Changing the limit
+
+| Where | How | Lasts |
+|---|---|---|
+| Running system | `echo 70 > /sys/module/qcom_battmgr/parameters/charge_end_threshold` | until reboot, applied at once |
+| Every boot | `options qcom_battmgr charge_end_threshold=70` in `/etc/modprobe.d/`, then rebuild the initramfs (`qcom_battmgr` loads from it) | persistent |
+| Every boot | `qcom_battmgr.charge_end_threshold=70` on the kernel command line | persistent |
+| Build | `CONFIG_BATTERY_QCOM_BATTMGR_CHARGE_END_THRESHOLD` | default for that kernel |
+
+`scripts/battery/glymur-charge-limit-set.sh 70` does the first two rows in one
+step. Writing 0 at runtime lifts the limit at once (end threshold 100%). The
+standard `charge_control_start_threshold` / `charge_control_end_threshold`
+attributes still work for desktop tools such as GNOME, KDE and upower. They
+take over until the parameter is written again, but they are not kept
+across a reboot.
 
 ## Assumptions to check on the machine
 
