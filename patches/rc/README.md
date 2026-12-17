@@ -1,15 +1,15 @@
 # RC / Upstream Development Patch Stack (`patches/rc`)
 
-Apply the 142 patches in [series](series), in order, to Linux `next-20261211`
+Apply the 144 patches in [series](series), in order, to Linux `next-20261211`
 (`b9e6e52465c9671bf006314041a9f8fd5277f9b1`, built on mainline `v7.4-rc6`). They reproduce source tree
-`73ffe9765d7941d9b0e2a174c627cfee67a06955` and reverse cleanly back to base tree
+`75a1439eaf6d5ee20c894839cddc9be9bb556391` and reverse cleanly back to base tree
 `d71d6950a4e02ebfdb5edc1216d3c701b10932ef`. Use the matching
 [config, verifier, and build helper](../../kernel/rc/README.md).
 
 ## Disposition vs. the Stable Queue (`patches/stable`)
 
 [port-map.json](port-map.json) records how each rc patch relates to
-[`patches/stable`](../stable/README.md). The table below is from the November 28 port onto `next-20261127`; the `pkg17` additions (`0150`–`0176`) mirror the matching stable patches and are listed in [`CHANGELOG.md`](../../CHANGELOG.md):
+[`patches/stable`](../stable/README.md). The table below is from the November 28 port onto `next-20261127`; the `pkg17` additions (`0150`–`0176`) and the HDR pair (`0177`–`0178`, adapted to the MST stream rework) mirror the matching stable patches and are listed in [`CHANGELOG.md`](../../CHANGELOG.md):
 
 | Category | Count | Summary |
 |---|---:|---|

@@ -9,6 +9,7 @@ limits. Component notes retain historical measurements.
 | [Current build](current-build.md) | `pkg17` (7.3.8 / `next-20261211`) hardware test results and historical records. |
 | [Omarchy status](omarchy-status.md) | Validated hardware, open PRs, package prerequisites and channel promotion. |
 | [Hardware](hardware.md) | Components, interfaces and historical observations. |
+| [HDR](hdr.md) | HDR output on the built-in OLED: kernel patches, limits, KDE Plasma setup and checks. |
 | [Modifications](modifications.md) | Earlier device-tree and kernel changes. |
 | [Changelog](../CHANGELOG.md) | Dated changes and corrections. |
 | [Build packages](../kernel/README.md) | Current and retained source/config packages. |

@@ -4,19 +4,19 @@ Active kernel build recipes are organized into two maintained tracks (`stable` a
 
 | Directory | Track | Upstream Base | Patches | Replayed Source Tree | Status |
 |---|---|---|---:|---|---|
-| [`stable/`](stable/README.md) | **Stable Release Track** (`main`) | Linux `v7.3.8` (`5c986616994475d0e5f56f22dfddd2fadcd2c07b`) | [215](../patches/stable/README.md) | `5bf78faaa54c3785c833558f17edd3a9e832c3ae` | `pkg17` promoted default (eDP PHY v8 v2, WCD9378 headset stack, QCE v17, `fd-kms-fix-smmu` v5, `ath12k` MLO fixes, HS park-mode quirk); `pkg16` is the fallback. |
-| [`rc/`](rc/README.md) | **RC / Upstream Development Track** (`rc`) | Linux `next-20261211` (`b9e6e52465c9671bf006314041a9f8fd5277f9b1`, `v7.4-rc6`) | [142](../patches/rc/README.md) | `73ffe9765d7941d9b0e2a174c627cfee67a06955` | Mirrors `stable`'s `pkg17` queue onto `next-20261211` (24 more patches merged upstream). |
+| [`stable/`](stable/README.md) | **Stable Release Track** (`main`) | Linux `v7.3.8` (`5c986616994475d0e5f56f22dfddd2fadcd2c07b`) | [217](../patches/stable/README.md) | `be988a66d3fd1b17cdc4ae2596e0be5460590f72` | HDR output `0279`–`0280` queued, not yet built. `pkg17` promoted default (first 215 patches) (eDP PHY v8 v2, WCD9378 headset stack, QCE v17, `fd-kms-fix-smmu` v5, `ath12k` MLO fixes, HS park-mode quirk); `pkg16` is the fallback. |
+| [`rc/`](rc/README.md) | **RC / Upstream Development Track** (`rc`) | Linux `next-20261211` (`b9e6e52465c9671bf006314041a9f8fd5277f9b1`, `v7.4-rc6`) | [144](../patches/rc/README.md) | `75a1439eaf6d5ee20c894839cddc9be9bb556391` | Mirrors `stable`'s queue onto `next-20261211` (24 more patches merged upstream). |
 | [`arch-7.2.10/`](arch-7.2.10/BUILD-AND-UPGRADE.txt) | **Arch Linux 7.2.10 Recipe** | Linux `v7.2.10` | 127 | `4d6a5f56ffa9571ec5b5f053ecbe4861c158b2b2` | Standalone `PKGBUILD` generator with side-by-side UKI and header support. |
 | [`../archive/kernel/`](../archive/kernel/) | **Retired Snapshots** | `v7.3-rc3` / `v7.3-rc5` | — | Historical | Retained `rc3-20260919`, `rc5-20261002`, `rc5-20261008`, `rc5-20261013`, and `rc5-20261031` recipes. |
 
 ## Replay and Build Commands
 
 ```sh
-# Stable track (Linux 7.3.8, 215 patches):
+# Stable track (Linux 7.3.8, 217 patches):
 python3 kernel/stable/replay.py /path/to/linux
 JOBS=4 PACKAGE_REVISION=17 ./kernel/stable/build.sh /path/to/linux /path/to/stable-output
 
-# RC track (Linux 7.4-rc6 linux-next next-20261211, 142 patches):
+# RC track (Linux 7.4-rc6 linux-next next-20261211, 144 patches):
 python3 kernel/rc/replay.py /path/to/linux
 JOBS=4 PACKAGE_REVISION=1 ./kernel/rc/build.sh /path/to/linux /path/to/rc-output
 

@@ -2,6 +2,15 @@
 
 Dated changes and corrections; [current status](docs/current-build.md) is recorded separately.
 
+## 2026-12-17 — HDR output on the eDP panel (queued, untested)
+
+- [`patches/stable/`](patches/stable/README.md): 215 → **217 patches** (tree `be988a66d3fd1b17cdc4ae2596e0be5460590f72`). Added `0279`–`0280`, the HDR output pair from `rafi67000/zenbook-a16-dkms` (`zenbook-a16-msm` `0012`–`0013`):
+  - `0279` attaches `Colorspace` and `HDR_OUTPUT_METADATA` to the DP/eDP connectors and sends the colorimetry (VSC SDP, `GENERIC0`) and HDR static metadata (infoframe SDP, `GENERIC2`). Context refreshed for `msm_dp_ctrl_off_link()` and the `dp_display.c` includes, and `DRM_MSM_DP` now selects `DRM_DISPLAY_HDMI_HELPER`.
+  - `0280` sends new metadata for a running HDR stream with the next frame instead of a modeset. Applies unchanged.
+- [`patches/rc/`](patches/rc/README.md): 142 → **144 patches** (tree `75a1439eaf6d5ee20c894839cddc9be9bb556391`). `0177`–`0178` mirror them, adapted to the `msm/dp` MST stream rework in `next-20261211`.
+- Both queues replay and reverse cleanly, the hardware-free CI passes, and `drivers/gpu/drm/msm/` builds for arm64 with `W=1` and no warnings on both tracks. **No package revision has been built from them or booted on the A16.**
+- The panel's HBR2 link cannot carry 10 bpc at 2880x1800, so HDR runs at 8 bpc. KWin learns that the panel does HDR through `libdisplay-info`, which before 0.4.0 misses it (as found in `zenbook-a16-dkms`). See [`docs/hdr.md`](docs/hdr.md) for setup, workarounds and checks.
+
 ## 2026-12-15 — `pkg17`: Linux `7.3.8` (`stable`) and `next-20261211` (`rc`)
 
 - [`patches/stable/`](patches/stable/README.md): rebased onto **Linux `v7.3.8`** (`5c986616994475d0e5f56f22dfddd2fadcd2c07b`), 181 → **215 patches** (tree `5bf78faaa54c3785c833558f17edd3a9e832c3ae`, `7.3.8-ZenbookA16-20261211-final1-a16pkg17+`).
