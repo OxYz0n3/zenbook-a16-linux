@@ -1254,9 +1254,25 @@
       "note": "SoCCP RTC time and wake alarm; replaces 0067",
       "before_tree": "57f5144b09b7ac3837490ec3b031fef2b0a0dacd",
       "after_tree": "1a210a83952ea06dfee4373a0edbfd7adb0377bc"
+    },
+    {
+      "original": "github/rafi67000/zenbook-a16-dkms@633749e/packages/zenbook-a16-msm/patches/0012",
+      "patch": "0193-LOCAL-drm-msm-dp-add-HDR-output-Colorspace-HDR_OUTPU.patch",
+      "disposition": "adapted",
+      "note": "zenbook-a16-dkms HDR output; adapted to the msm/dp MST stream rework (SDPs off per stream in msm_dp_display_disable, colour state in the SST pre_enable)",
+      "before_tree": "4dc829ab5f4785d3d07e3f12cfb06a7a8361485c",
+      "after_tree": "666324b423723c31cb1b980d4373eb9e23cc645d"
+    },
+    {
+      "original": "github/rafi67000/zenbook-a16-dkms@633749e/packages/zenbook-a16-msm/patches/0013",
+      "patch": "0194-LOCAL-drm-msm-send-new-HDR-metadata-without-a-modese.patch",
+      "disposition": "adapted",
+      "note": "zenbook-a16-dkms HDR metadata updates without a modeset; active_stream_mask instead of power_on",
+      "before_tree": "666324b423723c31cb1b980d4373eb9e23cc645d",
+      "after_tree": "1f8a7b0ab584b06255b7404e7dfc421c90a00665"
     }
   ],
   "base": "b9e6e52465c9671bf006314041a9f8fd5277f9b1",
-  "source_tree": "1a210a83952ea06dfee4373a0edbfd7adb0377bc",
-  "patch_count": 155
+  "source_tree": "1f8a7b0ab584b06255b7404e7dfc421c90a00665",
+  "patch_count": 159
 }
