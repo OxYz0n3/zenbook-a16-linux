@@ -103,8 +103,9 @@ Mutter patches for that; this repository does not.
 # One line per change of the SDPs, with the register values:
 sudo journalctl -k -b | grep 'SDPs:'
 
-# Colorimetry, HDR SDP bytes and the SDP registers as last programmed:
-sudo cat /sys/kernel/debug/dri/*/eDP-1/dp_color
+# Colorimetry, HDR SDP bytes and the SDP registers as last programmed.
+# debugfs is root-only, so the wildcard must expand in a root shell:
+sudo sh -c 'cat /sys/kernel/debug/dri/*/eDP-1/dp_color'
 ```
 
 In HDR, `dp_color` should show `colorimetry: 6` (BT.2020 RGB), `vsc_sdp: on`
