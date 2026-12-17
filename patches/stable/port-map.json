@@ -1,6 +1,6 @@
 {
   "base": "5c986616994475d0e5f56f22dfddd2fadcd2c07b",
-  "source_tree": "5bf78faaa54c3785c833558f17edd3a9e832c3ae",
+  "source_tree": "be988a66d3fd1b17cdc4ae2596e0be5460590f72",
   "original_patch_count": 177,
   "patches": [
     {
@@ -2009,7 +2009,7 @@
     }
   ],
   "pre_usb3_source_tree": "004cf498d432dba102ea3d4c9f9389446d40c1bd",
-  "patch_count": 215,
+  "patch_count": 217,
   "entries": [
     {
       "original": "0001-drm-msm-dp-make-the-eDP-1.4-LINK_RATE_SET-path-actua.patch",
@@ -3730,6 +3730,22 @@
       "note": "A16 usb_0/usb_1 snps,parkmode-disable-hs-quirk (#24 A/B on a600000: p99 225->53 ms)",
       "before_tree": "873f1f539d7b33fb9875eec7440dcdf4df3ad898",
       "after_tree": "5bf78faaa54c3785c833558f17edd3a9e832c3ae"
+    },
+    {
+      "original": "github/rafi67000/zenbook-a16-dkms@633749e/packages/zenbook-a16-msm/patches/0012",
+      "patch": "0279-LOCAL-drm-msm-dp-add-HDR-output-Colorspace-HDR_OUTPU.patch",
+      "disposition": "adapted",
+      "note": "zenbook-a16-dkms HDR output (Colorspace, HDR_OUTPUT_METADATA, VSC/infoframe SDPs); context refreshed for v7.3.8, DRM_MSM_DP selects DRM_DISPLAY_HDMI_HELPER",
+      "before_tree": "5bf78faaa54c3785c833558f17edd3a9e832c3ae",
+      "after_tree": "1018f7dd7c95366668d2815eba8bc0414c9e9e05"
+    },
+    {
+      "original": "github/rafi67000/zenbook-a16-dkms@633749e/packages/zenbook-a16-msm/patches/0013",
+      "patch": "0280-LOCAL-drm-msm-send-new-HDR-metadata-without-a-modese.patch",
+      "disposition": "adapted",
+      "note": "zenbook-a16-dkms HDR metadata updates without a modeset; applies unchanged on 0279",
+      "before_tree": "1018f7dd7c95366668d2815eba8bc0414c9e9e05",
+      "after_tree": "be988a66d3fd1b17cdc4ae2596e0be5460590f72"
     }
   ]
 }

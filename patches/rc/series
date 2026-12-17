@@ -140,3 +140,5 @@
 0174-wifi-ath12k-use-nl80211-band-indices-in-regulatory-u.patch
 0175-wifi-ath12k-select-the-multicast-rate-offset-by-link.patch
 0176-LOCAL-arm64-dts-qcom-glymur-asus-zenbook-a16-disable.patch
+0177-LOCAL-drm-msm-dp-add-HDR-output-Colorspace-HDR_OUTPU.patch
+0178-LOCAL-drm-msm-send-new-HDR-metadata-without-a-modese.patch

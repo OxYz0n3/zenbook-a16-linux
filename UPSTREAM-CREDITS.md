@@ -24,6 +24,10 @@ new fixes (`0112`–`0143`) from in-repo overlays, LKML, `qcom-next`, and
 overlap), plus the November 12 RPMh/RTC fixes (`0144`–`0146`) and nine carried-forward patches (`0147`–`0155`). Its [patch map](patches/stable/port-map.json) preserves original
 provenance and authorship trailers on every patch.
 
+## December 17, 2026 — HDR output (`stable` `0279`–`0280`, `rc` `0177`–`0178`)
+
+- **HDR output and metadata updates without a modeset**: [`rafi67000/zenbook-a16-dkms`](https://github.com/rafi67000/zenbook-a16-dkms) (GPL-2.0), `packages/zenbook-a16-msm/patches/0012` and `0013` at `633749e`, committed there as `zenbook-a16-dkms` without a `Signed-off-by:`. Carried as `LOCAL` with that authorship and a `Link:` to the source, adapted to both queues (context, a Kconfig select, and on `rc` the MST stream rework). Upstream, **Xilin Wu**'s "drm/msm/dp: Add static HDR support for DP and eDP" ([patchwork series 1182019](https://patchwork.kernel.org/series/1182019/)) covers the same ground and is listed under [Referenced, not yet adopted](#referenced-not-yet-adopted).
+
 ## December 15, 2026 — `ath12k` MLO fixes and HS park mode (`pkg17`: `stable` `0265`–`0278`, `rc` `0163`–`0176`)
 
 - **`cfg80211`/`ath12k` multi-link fixes (`stable` `0265`–`0277`, `rc` `0163`–`0175`)**: **Birk Skyum** via `omacom/omarchy-pkgs` (#5494). Carried as posted, with a `Link:` added. `0270`/`0168` (per-link TX power) needed a context change in `ath12k_mac_vdev_start_restart()`, and `rc` `0170` (link-peer NSS) one in `ath12k_wifi7_dp_tx_update_txcompl()`.
@@ -167,6 +171,7 @@ local work, not new work attributed to the upstream authors below.
 | Glymur eDP/DP PHY v8 support (base) | **Abel Vesa**, applied by **Vinod Koul** | `phy: qcom: edp: Add support for Glymur platform` (v6), Dec 2025/Jan 2026 | Already in our v7.1 tree. |
 | Zenbook A14 (x1e/x1p) reference | **Alex Vinarskis** | `github.com/alexVinarskis/linux-x1e80100-zenbook-a14` | Closest working reference for eDP + suspend on this SoC family. |
 | A16 DT reviews | **Dmitry Baryshkov**, **Abel Vesa** | — | Reviewed-by on Konrad's A16 series. |
+| Static HDR for DP and eDP | **Xilin Wu** | `drm/msm/dp: Add static HDR support for DP and eDP` v2 (20 patches, `20261009-msm-dp-hdr10-v2-*@radxa.com`) | Upstream route for `0279`–`0280`. Requires 10 bpc for HDR, which the A16's HBR2 link cannot carry; Wu's later Radxa commit `526fef7` drops that requirement. Its runtime-PM and stream-failure patches overlap our local `0241`, `0259`–`0262`. |
 
 ## Our own contributions, for contrast
 

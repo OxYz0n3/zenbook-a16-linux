@@ -7,7 +7,7 @@
   "target_base_commit": "b9e6e52465c9671bf006314041a9f8fd5277f9b1",
   "target_mainline_rc_tag": "v7.4-rc6",
   "target_mainline_rc_commit": "b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f",
-  "target_patch_count": 142,
+  "target_patch_count": 144,
   "counts": {
     "ported": 105,
     "adapted": 33,
@@ -1150,9 +1150,25 @@
       "note": "A16 usb_0/usb_1 snps,parkmode-disable-hs-quirk (#24 A/B on a600000: p99 225->53 ms)",
       "before_tree": "3b890846d366e338837e3667d99f703ae62c5359",
       "after_tree": "73ffe9765d7941d9b0e2a174c627cfee67a06955"
+    },
+    {
+      "original": "github/rafi67000/zenbook-a16-dkms@633749e/packages/zenbook-a16-msm/patches/0012",
+      "patch": "0177-LOCAL-drm-msm-dp-add-HDR-output-Colorspace-HDR_OUTPU.patch",
+      "disposition": "adapted",
+      "note": "zenbook-a16-dkms HDR output; adapted to the msm/dp MST stream rework (SDPs off per stream in msm_dp_display_disable, colour state in the SST pre_enable)",
+      "before_tree": "73ffe9765d7941d9b0e2a174c627cfee67a06955",
+      "after_tree": "4f638c3cfe219c57a92e3da82d6250e408eeb82b"
+    },
+    {
+      "original": "github/rafi67000/zenbook-a16-dkms@633749e/packages/zenbook-a16-msm/patches/0013",
+      "patch": "0178-LOCAL-drm-msm-send-new-HDR-metadata-without-a-modese.patch",
+      "disposition": "adapted",
+      "note": "zenbook-a16-dkms HDR metadata updates without a modeset; active_stream_mask instead of power_on",
+      "before_tree": "4f638c3cfe219c57a92e3da82d6250e408eeb82b",
+      "after_tree": "75a1439eaf6d5ee20c894839cddc9be9bb556391"
     }
   ],
   "base": "b9e6e52465c9671bf006314041a9f8fd5277f9b1",
-  "source_tree": "73ffe9765d7941d9b0e2a174c627cfee67a06955",
+  "source_tree": "75a1439eaf6d5ee20c894839cddc9be9bb556391",
   "patch_count": 126
 }

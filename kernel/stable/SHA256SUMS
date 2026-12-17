@@ -1,4 +1,4 @@
-06e802910b671448e2370cd1cfc94f7ed4083b37cc4fe8b0ac4317e2670acd36  kernel/stable/build.json
+c1e970859580167375e2af6a7a864e8788b46539348df6841846b5c1309cf7ea  kernel/stable/build.json
 34a90747b0afe950f8e86b4507b14ec5a65ac1dc82a32e988456c1cc0abf5ad7  kernel/stable/build.sh
 1ee8a22d46136304e0bd5af0e54cde0c179d4f6350fdfe56b9fe774a9c1baa17  kernel/stable/config
 13feedb2d3088340e9955d29ba19661994a2cd37b628452f5c04d75af2746032  kernel/stable/replay.py
@@ -217,5 +217,7 @@ bb5c6323c3d5108ece0bb8e9a2ab6f75aaed28d15f84744f6d786a78cfa4bd74  patches/stable
 9938fd3035f3b94a852f9ea9ed7289cbc79d69bad88465704e6df45681b28894  patches/stable/0276-wifi-ath12k-use-nl80211-band-indices-in-regulatory-u.patch
 77681ec344d2f4f94149e4d42cc84878985e9bfd3399302169f50e821c8d2fe0  patches/stable/0277-wifi-ath12k-select-the-multicast-rate-offset-by-link.patch
 6f1875db73fcb7276d03814f75380c5d64e7037126816ec40dca72ed773213f3  patches/stable/0278-LOCAL-arm64-dts-qcom-glymur-asus-zenbook-a16-disable.patch
-830a9076146fc33d8edc1237ad03f44420f08d56be09a6d47a31bfb675ade22e  patches/stable/port-map.json
-8f1f3dd7240c4695a885723b291e228438f899a8a417895d0a0a3eb8cbfff04e  patches/stable/series
+6bb0e2b127285b74fafe2fb4d84f76adf17485f88acf6115f40937235ebf4ed3  patches/stable/0279-LOCAL-drm-msm-dp-add-HDR-output-Colorspace-HDR_OUTPU.patch
+11ffa77a2b83179a1b9ec05a29f36562eee8c5698c815e6ecac770c05af9603d  patches/stable/0280-LOCAL-drm-msm-send-new-HDR-metadata-without-a-modese.patch
+f6b7b119ae2a5bc2cfcb51e0c3d58f011bc51ad8390fd0fd211acd02c68b3c8a  patches/stable/port-map.json
+aac5bb2704ae90206ecc7038a8112372f8c4b494d59b6a2555f0e6c7b2e4a096  patches/stable/series
