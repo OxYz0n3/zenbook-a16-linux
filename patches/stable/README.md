@@ -1,8 +1,8 @@
 # Full A16/Qualcomm stack on Linux 7.3.9
 
-Apply the 244 files in [series](series), in order, to Linux `v7.3.9`
+Apply the 246 files in [series](series), in order, to Linux `v7.3.9`
 (`d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5`). They reproduce source tree
-`a9a6c23fadd5cd0774ab408bf963e9890578adae` (package revision 18; earlier: `5bf78faaa54c3785c833558f17edd3a9e832c3ae` on `v7.3.8` for package revision 17; on `v7.3.6`, `a1e121e1823348e59e744b1345b1587b32c497e7` for package revision 16, `0b17d8b9b3707524340fd1c01536a8db15c0e21d` after retiring `0009` and `0064`, `cff377d4de09f5acb809004b7b8fb710e9a0eaa5` for package revision 15, `a25b51b1ceda63f568d36f0dd4847c0787dfcfaa`
+`9d32eba137fd335c5e4701cf65d004b4e4712863` (`a9a6c23fadd5cd0774ab408bf963e9890578adae` before the HDR pair `0309`–`0310` for package revision 18; earlier: `5bf78faaa54c3785c833558f17edd3a9e832c3ae` on `v7.3.8` for package revision 17; on `v7.3.6`, `a1e121e1823348e59e744b1345b1587b32c497e7` for package revision 16, `0b17d8b9b3707524340fd1c01536a8db15c0e21d` after retiring `0009` and `0064`, `cff377d4de09f5acb809004b7b8fb710e9a0eaa5` for package revision 15, `a25b51b1ceda63f568d36f0dd4847c0787dfcfaa`
 for package revision 14 before the November 28 QCE swap and dead-code drops,
 `91e3f125093798823e8c2f1945e8a859298cf266` prior to retiring `0012` and adding
 `0207`–`0213`, and `c9073bc3daaf012b47e5c0631316308f4a3f3a7c` on `v7.3`).
